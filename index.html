@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="login-body">
 
@@ -17,7 +17,7 @@
         <div class="login-left">
             <div class="welcome-content">
                 <div class="login-logo-wrap">
-                    <img src="boled great.jpeg" alt="Logo Boled Great" class="login-logo-img">
+                    <img src="assets/images/logo-boled-great.jpeg" alt="Logo Boled Great" class="login-logo-img">
                     <div class="login-logo-text">
                         <span class="login-brand-main">Rasa Nusantara</span>
                         <span class="login-brand-sub">Katalog Kuliner Cirebon</span>
@@ -29,12 +29,6 @@
                     Gerbang akses dokumentasi sejarah, resep,
                     dan peta lokasi kuliner legendaris khas Cirebon.
                 </p>
-
-                <div class="feature-list">
-                    <div class="feature-item">Katalog sejarah &amp; literasi kuliner lokal</div>
-                    <div class="feature-item">Rekomendasi tempat makan autentik</div>
-                    <div class="feature-item">Panduan resep warisan leluhur</div>
-                </div>
             </div>
         </div>
 
@@ -47,9 +41,9 @@
                 </div>
 
                 <form class="login-form" id="loginForm" action="dashboard.html">
-                    <div class="quick-login">
-                        <button type="button" class="quick-login-btn active" data-fill-login="admin">Admin</button>
-                        <button type="button" class="quick-login-btn" data-fill-login="user">User Biasa</button>
+                    <div class="login-auto-note">
+                        <strong>Masuk Otomatis</strong>
+                        <span>Sistem mendeteksi admin atau user biasa dari akun yang dipakai.</span>
                     </div>
 
                     <div class="form-group">
@@ -63,16 +57,6 @@
                         <label for="password">Password</label>
                         <div class="input-wrapper">
                             <input type="password" id="password" placeholder="Masukkan password" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="role">Masuk sebagai</label>
-                        <div class="input-wrapper">
-                            <select id="role" required>
-                                <option value="admin">Admin</option>
-                                <option value="user">User Biasa</option>
-                            </select>
                         </div>
                     </div>
 
@@ -90,6 +74,6 @@
 
     </div>
 
-    <script src="app.js"></script>
+    <script src="assets/js/app.js"></script>
 </body>
 </html>

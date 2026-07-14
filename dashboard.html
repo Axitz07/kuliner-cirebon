@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
 </head>
 <body class="app-body">
 
@@ -26,7 +26,7 @@
         </label>
 
         <div class="sidebar-header">
-            <img src="boled great.jpeg" alt="Logo" class="sidebar-logo-img">
+            <img src="assets/images/logo-boled-great.jpeg" alt="Logo" class="sidebar-logo-img">
             <div class="sidebar-brand">
                 <span class="sidebar-brand-name">Rasa Nusantara</span>
                 <span class="sidebar-brand-sub">Katalog Kuliner Cirebon</span>
@@ -54,19 +54,19 @@
                 </span>
                 <span>Data Master Kuliner</span>
             </a>
-            <a href="#" class="nav-item">
+            <a href="dashboard.html#recommendations" class="nav-item">
                 <span class="nav-icon">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </span>
                 <span>Rekomendasi Kuliner</span>
             </a>
-            <a href="#" class="nav-item">
+            <a href="dashboard.html#culinary-map" class="nav-item">
                 <span class="nav-icon">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 </span>
                 <span>Peta Lokasi Wisata</span>
             </a>
-            <a href="#" class="nav-item">
+            <a href="dashboard.html#about" class="nav-item">
                 <span class="nav-icon">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 </span>
@@ -184,7 +184,7 @@
                     </div>
                 </div>
                 <div class="welcome-banner-img">
-                    <img src="boled great.jpeg" alt="Boled Great">
+                    <img src="assets/images/logo-boled-great.jpeg" alt="Boled Great">
                 </div>
             </section>
 
@@ -194,11 +194,24 @@
                     <h3 class="section-title">Katalog Kuliner Unggulan</h3>
                     <a href="data-master.html" class="section-link">Lihat semua</a>
                 </div>
-                <div class="product-grid">
+                <div class="catalog-toolbar" aria-label="Filter katalog kuliner">
+                    <label class="input-wrapper catalog-search">
+                        <span>Cari kuliner</span>
+                        <input type="search" id="catalogSearch" placeholder="Empal, jamblang, jajanan...">
+                    </label>
+                    <label class="input-wrapper catalog-filter">
+                        <span>Kategori</span>
+                        <select id="categoryFilter">
+                            <option value="all">Semua kategori</option>
+                        </select>
+                    </label>
+                    <p class="catalog-count"><strong data-catalog-count>6</strong> katalog cocok</p>
+                </div>
+                <div class="product-grid" id="featuredCatalog">
 
                     <div class="product-card">
                         <div class="product-card-top">
-                            <img src="assets/empal-gentong.jpeg" alt="Empal Gentong" class="product-card-img">
+                            <img src="assets/images/empal-gentong.jpeg" alt="Empal Gentong" class="product-card-img">
                             <span class="product-badge">Ikon Kota</span>
                         </div>
                         <div class="product-card-body">
@@ -210,14 +223,14 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-origin">Kota Cirebon</span>
-                                <a href="detail-empal-gentong.html" class="product-detail-link">Lihat detail</a>
+                                <a href="pages/details/detail-empal-gentong.html" class="product-detail-link">Lihat detail</a>
                             </div>
                         </div>
                     </div>
 
                     <div class="product-card">
                         <div class="product-card-top">
-                            <img src="assets/nasi-jamblang.jpeg" alt="Nasi Jamblang" class="product-card-img">
+                            <img src="assets/images/nasi-jamblang.jpeg" alt="Nasi Jamblang" class="product-card-img">
                             <span class="product-badge product-badge--green">Favorit</span>
                         </div>
                         <div class="product-card-body">
@@ -229,14 +242,14 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-origin">Cirebon Timur</span>
-                                <a href="detail-nasi-jamblang.html" class="product-detail-link">Lihat detail</a>
+                                <a href="pages/details/detail-nasi-jamblang.html" class="product-detail-link">Lihat detail</a>
                             </div>
                         </div>
                     </div>
 
                     <div class="product-card">
                         <div class="product-card-top">
-                            <img src="assets/lengko.jpeg" alt="Nasi Lengko" class="product-card-img">
+                            <img src="assets/images/lengko.jpeg" alt="Nasi Lengko" class="product-card-img">
                             <span class="product-badge product-badge--blue">Sehat</span>
                         </div>
                         <div class="product-card-body">
@@ -248,14 +261,14 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-origin">Kota Cirebon</span>
-                                <a href="detail-nasi-lengko.html" class="product-detail-link">Lihat detail</a>
+                                <a href="pages/details/detail-nasi-lengko.html" class="product-detail-link">Lihat detail</a>
                             </div>
                         </div>
                     </div>
 
                     <div class="product-card">
                         <div class="product-card-top">
-                            <img src="assets/docang.jpeg" alt="Docang" class="product-card-img">
+                            <img src="assets/images/docang.jpeg" alt="Docang" class="product-card-img">
                         </div>
                         <div class="product-card-body">
                             <h4>Docang</h4>
@@ -266,14 +279,14 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-origin">Kota Cirebon</span>
-                                <a href="detail-docang.html" class="product-detail-link">Lihat detail</a>
+                                <a href="pages/details/detail-docang.html" class="product-detail-link">Lihat detail</a>
                             </div>
                         </div>
                     </div>
 
                     <div class="product-card">
                         <div class="product-card-top">
-                            <img src="assets/tahu-gejrot.jpeg" alt="Tahu Gejrot" class="product-card-img">
+                            <img src="assets/images/tahu-gejrot.jpeg" alt="Tahu Gejrot" class="product-card-img">
                         </div>
                         <div class="product-card-body">
                             <h4>Tahu Gejrot</h4>
@@ -284,14 +297,14 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-origin">Kota Cirebon</span>
-                                <a href="detail-tahu-gejrot.html" class="product-detail-link">Lihat detail</a>
+                                <a href="pages/details/detail-tahu-gejrot.html" class="product-detail-link">Lihat detail</a>
                             </div>
                         </div>
                     </div>
 
                     <div class="product-card">
                         <div class="product-card-top">
-                            <img src="assets/mie-koclok.jpg" alt="Mie Koclok" class="product-card-img">
+                            <img src="assets/images/mie-koclok.jpg" alt="Mie Koclok" class="product-card-img">
                         </div>
                         <div class="product-card-body">
                             <h4>Mie Koclok</h4>
@@ -302,7 +315,7 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-origin">Kota Cirebon</span>
-                                <a href="detail-mie-koclok.html" class="product-detail-link">Lihat detail</a>
+                                <a href="pages/details/detail-mie-koclok.html" class="product-detail-link">Lihat detail</a>
                             </div>
                         </div>
                     </div>
@@ -346,16 +359,62 @@
                 </div>
             </section>
 
-            <section class="about-panel" id="about">
-                <span class="section-kicker">Tentang Kami</span>
-                <h3 class="section-title">Rasa Nusantara merapikan arsip kuliner lokal agar mudah dijelajahi.</h3>
-                <p>Admin dapat mengelola data kuliner, sementara user biasa bisa membaca katalog, membuka detail, dan melihat titik lokasi kuliner Cirebon.</p>
+            <section class="culture-panel" id="culture">
+                <div class="section-header">
+                    <div>
+                        <span class="section-kicker">Cerita Budaya</span>
+                        <h3 class="section-title">Jejak rasa Cirebon</h3>
+                    </div>
+                    <a href="detail.html?id=nasi-jamblang" class="section-link">Baca contoh detail</a>
+                </div>
+                <div class="culture-grid">
+                    <article class="culture-card">
+                        <span class="culture-number">01</span>
+                        <h4>Daun jati sebagai identitas</h4>
+                        <p>Nasi Jamblang memakai daun jati bukan sekadar pembungkus, tapi penanda sejarah pangan pekerja dan aroma khas yang mudah dikenali.</p>
+                    </article>
+                    <article class="culture-card">
+                        <span class="culture-number">02</span>
+                        <h4>Gentong tanah liat</h4>
+                        <p>Empal Gentong mempertahankan teknik masak lambat dengan gentong dan kayu bakar agar kuah rempah terasa lebih dalam.</p>
+                    </article>
+                    <article class="culture-card">
+                        <span class="culture-number">03</span>
+                        <h4>Rasa pesisir yang ramai</h4>
+                        <p>Manis, pedas, asam, dan gurih sering muncul bersama karena Cirebon tumbuh dari jalur niaga, pasar, dan percampuran budaya.</p>
+                    </article>
+                </div>
             </section>
+
+            <footer class="site-footer" id="about">
+                <div class="site-footer-brand">
+                    <img src="assets/images/logo-boled-great.jpeg" alt="Logo Rasa Nusantara">
+                    <div>
+                        <span class="section-kicker">Tentang Kami</span>
+                        <h3>Rasa Nusantara</h3>
+                        <p>Arsip digital kuliner Cirebon untuk merawat cerita, lokasi, dan rekomendasi rasa lokal agar mudah ditemukan kembali.</p>
+                    </div>
+                </div>
+                <div class="site-footer-grid">
+                    <div>
+                        <strong>Fokus</strong>
+                        <span>Katalog kuliner, titik lokasi, dan dokumentasi singkat.</span>
+                    </div>
+                    <div>
+                        <strong>Cakupan</strong>
+                        <span>Kota Cirebon dan sekitarnya.</span>
+                    </div>
+                    <div>
+                        <strong>Akses</strong>
+                        <span>Admin mengelola data, user membaca katalog.</span>
+                    </div>
+                </div>
+            </footer>
 
         </main>
     </div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="app.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>

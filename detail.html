@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Kuliner — Katalog Kuliner Cirebon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body class="app-body" data-page="detail" data-page-title="Detail Kuliner">
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle-input">
+    <div class="app-layout">
+        <aside class="sidebar" data-shared-sidebar></aside>
+        <label for="sidebar-toggle" class="sidebar-overlay"></label>
+        <div class="main-area">
+            <header class="topbar" data-shared-topbar></header>
+            <main class="content">
+                <div id="detailRoot"></div>
+            </main>
+            <footer class="app-footer">
+                <span>Katalog Kuliner Cirebon &copy; 2026 — Rasa Nusantara</span>
+                <span>Detail dinamis dari data kuliner</span>
+            </footer>
+        </div>
+    </div>
+    <script src="assets/js/app.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', renderDynamicDetail);</script>
+</body>
+</html>
