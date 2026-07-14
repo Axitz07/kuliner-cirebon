@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="dashboard.css">
 </head>
@@ -177,7 +178,10 @@
                 <div class="welcome-banner-text">
                     <h2>Selamat Datang di Katalog Kuliner Cirebon</h2>
                     <p>Dokumentasi lengkap kuliner tradisional khas Cirebon — dari Empal Gentong hingga Nasi Lengko. Jelajahi sejarah, resep, dan lokasi wisata kuliner autentik.</p>
-                    <a href="data-master.html" class="btn-primary">Lihat Data Master Kuliner</a>
+                    <div class="banner-actions">
+                        <a href="data-master.html" class="btn-primary">Lihat Data Master Kuliner</a>
+                        <a href="#culinary-map" class="btn-secondary-light">Buka Peta Kuliner</a>
+                    </div>
                 </div>
                 <div class="welcome-banner-img">
                     <img src="boled great.jpeg" alt="Boled Great">
@@ -306,8 +310,52 @@
                 </div>
             </section>
 
+            <section class="map-panel" id="map-section">
+                <div class="map-copy">
+                    <span class="section-kicker">OpenStreetMap</span>
+                    <h3 class="section-title">Peta Lokasi Kuliner Cirebon</h3>
+                    <p>Pilih titik kuliner untuk melihat nama tempat dan buka rute langsung melalui OpenStreetMap.</p>
+                    <div class="map-location-list" id="mapLocationList"></div>
+                </div>
+                <div class="map-shell">
+                    <div id="culinary-map" class="culinary-map" aria-label="Peta lokasi kuliner Cirebon"></div>
+                </div>
+            </section>
+
+            <section class="section" id="recommendations">
+                <div class="section-header">
+                    <h3 class="section-title">Rekomendasi Kuliner</h3>
+                    <a href="#culinary-map" class="section-link">Lihat di peta</a>
+                </div>
+                <div class="recommendation-grid">
+                    <article class="recommendation-card">
+                        <span class="product-badge">Wajib Coba</span>
+                        <h4>Empal Gentong H. Apud</h4>
+                        <p>Kuah gentong gurih, cocok untuk rute kuliner pertama saat masuk Cirebon.</p>
+                    </article>
+                    <article class="recommendation-card">
+                        <span class="product-badge product-badge--green">Ramai Lokal</span>
+                        <h4>Nasi Jamblang Ibu Nur</h4>
+                        <p>Pilihan lauk lengkap dengan rasa khas daun jati yang kuat.</p>
+                    </article>
+                    <article class="recommendation-card">
+                        <span class="product-badge product-badge--blue">Jajanan</span>
+                        <h4>Tahu Gejrot Kanoman</h4>
+                        <p>Pas untuk singgah cepat dekat area kota tua dan pasar tradisional.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="about-panel" id="about">
+                <span class="section-kicker">Tentang Kami</span>
+                <h3 class="section-title">Rasa Nusantara merapikan arsip kuliner lokal agar mudah dijelajahi.</h3>
+                <p>Admin dapat mengelola data kuliner, sementara user biasa bisa membaca katalog, membuka detail, dan melihat titik lokasi kuliner Cirebon.</p>
+            </section>
+
         </main>
     </div>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

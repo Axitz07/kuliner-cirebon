@@ -269,6 +269,48 @@ button { cursor: pointer; font-family: inherit; }
     box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
 }
 
+.input-wrapper select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.97rem;
+    background: var(--input-bg);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.input-wrapper select:focus {
+    border-color: var(--accent);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+.quick-login {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+
+.quick-login-btn {
+    border: 1.5px solid var(--border-light);
+    background: var(--input-bg);
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.8rem;
+    font-weight: 700;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.quick-login-btn.active,
+.quick-login-btn:hover {
+    background: rgba(212, 175, 55, 0.12);
+    border-color: var(--accent);
+    color: var(--primary);
+}
+
 .btn-login {
     width: 100%;
     padding: 0.95rem 1rem;
