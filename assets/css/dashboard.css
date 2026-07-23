@@ -1757,6 +1757,9 @@
 
 .modal-card {
     width: min(720px, 100%);
+    max-height: calc(100vh - 2rem);
+    display: flex;
+    flex-direction: column;
     background: var(--white);
     border-radius: var(--radius-lg);
     box-shadow: 0 24px 80px rgba(31, 18, 8, 0.28);
@@ -1790,6 +1793,8 @@
 
 .modal-form {
     padding: 1.5rem 1.6rem;
+    overflow-y: auto;
+    flex: 1 1 auto;
 }
 
 .form-grid {
