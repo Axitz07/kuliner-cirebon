@@ -336,10 +336,12 @@ async function renderDataMaster(session) {
 
     return `<tr>
       <td class="td-no">${index + 1}</td>
+      <td><img src="${assetPath(item.image)}" alt="${item.name}" style="width: 48px; height: 48px; object-fit: cover; border-radius: 6px;"></td>
       <td class="td-name">${categoryIcon(item.category)}<span>${item.name}</span></td>
       <td><span class="badge badge-${normalizeCategory(item.category)}">${item.category}</span></td>
       <td>${item.ingredient}</td>
       <td>${item.origin}</td>
+      <td>${item.locations?.[0] ? item.locations[0].name : '-'}</td>
       <td class="td-price">${item.price}</td>
       <td><span class="status ${statusClass}">${item.status}</span></td>
       <td class="td-aksi">
@@ -359,6 +361,27 @@ function itemFromForm() {
   const name = document.querySelector('#kulinerName').value.trim();
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   const category = document.querySelector('#kulinerCategory').value;
+  const imageInput = document.querySelector('#kulinerImage').value.trim();
+  const locInput = document.querySelector('#kulinerLocation').value.trim();
+  
+  let locations = [];
+  if (locInput) {
+    const parts = locInput.split(',').map(p => p.trim());
+    if (parts.length >= 3) {
+      locations.push({
+        name: parts[0],
+        lat: parseFloat(parts[1]) || 0,
+        lng: parseFloat(parts[2]) || 0
+      });
+    } else if (parts.length === 2) {
+      locations.push({
+        name: document.querySelector('#kulinerOrigin').value.trim() || 'Lokasi',
+        lat: parseFloat(parts[0]) || 0,
+        lng: parseFloat(parts[1]) || 0
+      });
+    }
+  }
+
   return {
     slug,
     name,
@@ -367,7 +390,7 @@ function itemFromForm() {
     origin: document.querySelector('#kulinerOrigin').value.trim(),
     price: document.querySelector('#kulinerPrice').value.trim(),
     status: document.querySelector('#kulinerStatus').value,
-    image: 'assets/images/logo-boled-great.jpeg',
+    image: imageInput || 'assets/images/logo-boled-great.jpeg',
     badge: category,
     tags: [category],
     summary: `${name} adalah data kuliner Cirebon yang ditambahkan dari Data Master.`,
@@ -376,7 +399,7 @@ function itemFromForm() {
     ingredients: [document.querySelector('#kulinerIngredient').value.trim()],
     serving: 'Cara penyajian belum dilengkapi.',
     uniques: ['Data masih bisa diperkaya.'],
-    locations: [],
+    locations: locations,
     cultureNotes: 'Catatan budaya belum dilengkapi.',
   };
 }
@@ -387,9 +410,18 @@ function openModal(item = null, index = '') {
   document.querySelector('#kulinerModalTitle').textContent = item ? 'Edit Data Kuliner' : 'Tambah Data Kuliner';
   document.querySelector('#kulinerIndex').value = index;
   document.querySelector('#kulinerName').value = item?.name || '';
+  document.querySelector('#kulinerImage').value = item?.image || '';
   document.querySelector('#kulinerCategory').value = item?.category || 'Berkuah';
   document.querySelector('#kulinerIngredient').value = item?.ingredient || '';
   document.querySelector('#kulinerOrigin').value = item?.origin || 'Kota Cirebon';
+  
+  if (item?.locations && item.locations.length > 0) {
+    const loc = item.locations[0];
+    document.querySelector('#kulinerLocation').value = `${loc.name}, ${loc.lat}, ${loc.lng}`;
+  } else {
+    document.querySelector('#kulinerLocation').value = '';
+  }
+  
   document.querySelector('#kulinerPrice').value = item?.price || '';
   document.querySelector('#kulinerStatus').value = item?.status || 'Aktif';
   modal.classList.add('is-open');

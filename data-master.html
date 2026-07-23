@@ -102,10 +102,12 @@
                         <thead>
                             <tr>
                                 <th>No</th>
+                                <th>Gambar</th>
                                 <th>Nama Kuliner</th>
                                 <th>Kategori</th>
                                 <th>Bahan Utama</th>
                                 <th>Asal Daerah</th>
+                                <th>Lokasi</th>
                                 <th>Harga</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
@@ -540,6 +542,7 @@
                     <input type="hidden" id="kulinerIndex">
                     <div class="form-grid">
                         <label>Nama Kuliner<input type="text" id="kulinerName" required></label>
+                        <label>Gambar URL<input type="text" id="kulinerImage" placeholder="assets/images/placeholder.jpg"></label>
                         <label>Kategori
                             <select id="kulinerCategory" required>
                                 <option>Berkuah</option>
@@ -551,6 +554,7 @@
                         </label>
                         <label>Bahan Utama<input type="text" id="kulinerIngredient" required></label>
                         <label>Asal Daerah<input type="text" id="kulinerOrigin" required></label>
+                        <label>Lokasi (Nama, Lat, Lng)<input type="text" id="kulinerLocation" placeholder="Nama Tempat, -6.71, 108.55"></label>
                         <label>Harga<input type="text" id="kulinerPrice" placeholder="Rp 15.000" required></label>
                         <label>Status
                             <select id="kulinerStatus" required>
