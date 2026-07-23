@@ -67,6 +67,91 @@ function showToast(message, tone = 'success') {
   }, 2300);
 }
 
+// Modal notifikasi pop-up (sukses/gagal/konfirmasi)
+function showNotifModal(opts) {
+  // opts: { type: 'success'|'danger'|'warning'|'confirm', title, message, onConfirm }
+  const existing = document.querySelector('#notifModal');
+  if (existing) existing.remove();
+
+  const icons = {
+    success: `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>`,
+    danger:  `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+    warning: `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+    confirm: `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+  };
+
+  const type = opts.type || 'success';
+  const confirmBtn = opts.onConfirm
+    ? `<button type="button" class="notif-btn notif-btn--danger" id="notifConfirmBtn">Hapus</button>`
+    : '';
+  const closeLabel = opts.onConfirm ? 'Batal' : 'Tutup';
+
+  const modal = document.createElement('div');
+  modal.id = 'notifModal';
+  modal.className = 'notif-modal-backdrop';
+  modal.innerHTML = `
+    <div class="notif-modal notif-modal--${type}">
+      <div class="notif-icon notif-icon--${type}">${icons[type]}</div>
+      <h3 class="notif-title">${opts.title || ''}</h3>
+      <p class="notif-message">${opts.message || ''}</p>
+      <div class="notif-actions">
+        ${confirmBtn}
+        <button type="button" class="notif-btn notif-btn--close" id="notifCloseBtn">${closeLabel}</button>
+      </div>
+    </div>`;
+
+  document.body.appendChild(modal);
+  window.setTimeout(() => modal.classList.add('is-open'), 20);
+
+  const close = () => {
+    modal.classList.remove('is-open');
+    window.setTimeout(() => modal.remove(), 250);
+  };
+
+  document.querySelector('#notifCloseBtn').addEventListener('click', close);
+  if (opts.onConfirm) {
+    document.querySelector('#notifConfirmBtn').addEventListener('click', () => {
+      close();
+      opts.onConfirm();
+    });
+  }
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+}
+
+// Format harga: angka → "Rp X.XXX"
+function formatHarga(value) {
+  const digits = value.replace(/\D/g, '');
+  if (!digits) return '';
+  return 'Rp ' + parseInt(digits, 10).toLocaleString('id-ID');
+}
+
+// Validasi form sebelum submit — return array pesan error
+function validateKulinerForm() {
+  const errors = [];
+  const name = document.querySelector('#kulinerName')?.value.trim();
+  const ingredient = document.querySelector('#kulinerIngredient')?.value.trim();
+  const origin = document.querySelector('#kulinerOrigin')?.value.trim();
+  const price = document.querySelector('#kulinerPrice')?.value.trim();
+
+  if (!name) errors.push('Nama Kuliner wajib diisi.');
+  if (!ingredient) errors.push('Bahan Utama wajib diisi.');
+  if (!origin) errors.push('Asal Daerah wajib diisi.');
+  if (!price) errors.push('Harga wajib diisi.');
+
+  // tampilkan/hapus class error per field
+  [
+    ['#kulinerName', !name],
+    ['#kulinerIngredient', !ingredient],
+    ['#kulinerOrigin', !origin],
+    ['#kulinerPrice', !price],
+  ].forEach(([sel, isErr]) => {
+    const el = document.querySelector(sel);
+    if (el) el.classList.toggle('input-error', isErr);
+  });
+
+  return errors;
+}
+
 function isValidCulinaryData(items) {
   return Array.isArray(items) && items.every((item) => (
     item.slug
@@ -285,6 +370,22 @@ function renderCatalogCard(item) {
     </article>`;
 }
 
+function renderDashboardStats(items) {
+  const totalKuliner = items.length;
+  const totalLokasi = items.reduce((sum, item) => sum + (item.locations?.length || 0), 0);
+  const totalKategori = new Set(items.map((item) => item.category)).size;
+  const aktifCount = items.filter((item) => item.status?.toLowerCase() === 'aktif').length;
+
+  const set = (sel, val) => {
+    const el = document.querySelector(sel);
+    if (el) el.textContent = val;
+  };
+  set('[data-stat="total-kuliner"]', totalKuliner);
+  set('[data-stat="total-lokasi"]', totalLokasi);
+  set('[data-stat="total-resep"]', totalKategori);
+  set('[data-stat="total-rekomendasi"]', aktifCount);
+}
+
 async function renderDashboardCatalog() {
   const grid = document.querySelector('#featuredCatalog');
   if (!grid) return;
@@ -294,6 +395,8 @@ async function renderDashboardCatalog() {
   const filter = document.querySelector('#categoryFilter');
   const count = document.querySelector('[data-catalog-count]');
   const categories = [...new Set(items.map((item) => item.category))];
+
+  renderDashboardStats(items);
 
   if (filter && filter.options.length <= 1) {
     categories.forEach((category) => {
@@ -341,7 +444,7 @@ async function renderDataMaster(session) {
       <td><span class="badge badge-${normalizeCategory(item.category)}">${item.category}</span></td>
       <td>${item.ingredient}</td>
       <td>${item.origin}</td>
-      <td>${item.locations?.[0] ? item.locations[0].name : '-'}</td>
+      <td class="td-lokasi">${item.locations?.length ? item.locations.map((l) => l.name).join(', ') : '-'}</td>
       <td class="td-price">${item.price}</td>
       <td><span class="status ${statusClass}">${item.status}</span></td>
       <td class="td-aksi">
@@ -357,73 +460,127 @@ async function renderDataMaster(session) {
   document.querySelector('[data-action="create"]')?.classList.toggle('is-hidden', !isAdmin);
 }
 
+function buildLocationRowHtml(loc) {
+  const name = loc ? loc.name : '';
+  const lat = loc ? loc.lat : '';
+  const lng = loc ? loc.lng : '';
+  return `
+    <div class="loc-row">
+      <input type="text" class="loc-name" placeholder="Nama Tempat" value="${name}">
+      <input type="number" class="loc-lat" placeholder="Latitude" step="any" value="${lat}">
+      <input type="number" class="loc-lng" placeholder="Longitude" step="any" value="${lng}">
+      <button type="button" class="btn-remove-loc" data-action="remove-location" title="Hapus lokasi">&times;</button>
+    </div>`;
+}
+
+function renderLocationRows(locations) {
+  const container = document.querySelector('#locationRows');
+  if (!container) return;
+  const rows = (locations && locations.length > 0) ? locations : [null];
+  container.innerHTML = rows.map(buildLocationRowHtml).join('');
+}
+
 function itemFromForm() {
   const name = document.querySelector('#kulinerName').value.trim();
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   const category = document.querySelector('#kulinerCategory').value;
   const imageInput = document.querySelector('#kulinerImage').value.trim();
-  const locInput = document.querySelector('#kulinerLocation').value.trim();
-  
-  let locations = [];
-  if (locInput) {
-    const parts = locInput.split(',').map(p => p.trim());
-    if (parts.length >= 3) {
-      locations.push({
-        name: parts[0],
-        lat: parseFloat(parts[1]) || 0,
-        lng: parseFloat(parts[2]) || 0
-      });
-    } else if (parts.length === 2) {
-      locations.push({
-        name: document.querySelector('#kulinerOrigin').value.trim() || 'Lokasi',
-        lat: parseFloat(parts[0]) || 0,
-        lng: parseFloat(parts[1]) || 0
-      });
-    }
-  }
+
+  const locations = Array.from(document.querySelectorAll('#locationRows .loc-row'))
+    .map((row) => ({
+      name: row.querySelector('.loc-name').value.trim(),
+      lat: parseFloat(row.querySelector('.loc-lat').value) || 0,
+      lng: parseFloat(row.querySelector('.loc-lng').value) || 0,
+    }))
+    .filter((loc) => loc.name);
+
+  // Helper: split textarea by comma → trimmed array, filter empty
+  const splitArr = (sel) => (document.querySelector(sel)?.value || '')
+    .split(',').map((s) => s.trim()).filter(Boolean);
+
+  const ingredient = document.querySelector('#kulinerIngredient').value.trim();
 
   return {
     slug,
     name,
     category,
-    ingredient: document.querySelector('#kulinerIngredient').value.trim(),
+    ingredient,
     origin: document.querySelector('#kulinerOrigin').value.trim(),
     price: document.querySelector('#kulinerPrice').value.trim(),
     status: document.querySelector('#kulinerStatus').value,
     image: imageInput || 'assets/images/logo-boled-great.jpeg',
-    badge: category,
+    badge: document.querySelector('#kulinerBadge')?.value.trim() || category,
     tags: [category],
-    summary: `${name} adalah data kuliner Cirebon yang ditambahkan dari Data Master.`,
-    history: 'Data sejarah belum dilengkapi.',
-    highlights: ['Data baru dari admin.'],
-    ingredients: [document.querySelector('#kulinerIngredient').value.trim()],
-    serving: 'Cara penyajian belum dilengkapi.',
-    uniques: ['Data masih bisa diperkaya.'],
-    locations: locations,
-    cultureNotes: 'Catatan budaya belum dilengkapi.',
+    summary: document.querySelector('#kulinerSummary')?.value.trim()
+      || `${name} adalah data kuliner Cirebon.`,
+    history: document.querySelector('#kulinerHistory')?.value.trim()
+      || 'Data sejarah belum dilengkapi.',
+    highlights: splitArr('#kulinerHighlights').length
+      ? splitArr('#kulinerHighlights') : ['Data baru dari admin.'],
+    ingredients: splitArr('#kulinerIngredients').length
+      ? splitArr('#kulinerIngredients') : [ingredient],
+    serving: document.querySelector('#kulinerServing')?.value.trim()
+      || 'Cara penyajian belum dilengkapi.',
+    uniques: splitArr('#kulinerUniques').length
+      ? splitArr('#kulinerUniques') : ['Data masih bisa diperkaya.'],
+    locations,
+    cultureNotes: document.querySelector('#kulinerCultureNotes')?.value.trim()
+      || 'Catatan budaya belum dilengkapi.',
   };
+}
+
+function updateImagePreview(src) {
+  const img = document.querySelector('#imgPreview');
+  const empty = document.querySelector('#imgPreviewEmpty');
+  if (!img || !empty) return;
+  if (src) {
+    img.src = assetPath(src);
+    img.style.display = 'block';
+    empty.style.display = 'none';
+  } else {
+    img.src = '';
+    img.style.display = 'none';
+    empty.style.display = 'block';
+  }
 }
 
 function openModal(item = null, index = '') {
   const modal = document.querySelector('#kulinerModal');
   if (!modal) return;
+
+  // Reset error states
+  document.querySelectorAll('.input-error').forEach((el) => el.classList.remove('input-error'));
+
   document.querySelector('#kulinerModalTitle').textContent = item ? 'Edit Data Kuliner' : 'Tambah Data Kuliner';
   document.querySelector('#kulinerIndex').value = index;
   document.querySelector('#kulinerName').value = item?.name || '';
-  document.querySelector('#kulinerImage').value = item?.image || '';
   document.querySelector('#kulinerCategory').value = item?.category || 'Berkuah';
   document.querySelector('#kulinerIngredient').value = item?.ingredient || '';
   document.querySelector('#kulinerOrigin').value = item?.origin || 'Kota Cirebon';
-  
-  if (item?.locations && item.locations.length > 0) {
-    const loc = item.locations[0];
-    document.querySelector('#kulinerLocation').value = `${loc.name}, ${loc.lat}, ${loc.lng}`;
-  } else {
-    document.querySelector('#kulinerLocation').value = '';
-  }
-  
   document.querySelector('#kulinerPrice').value = item?.price || '';
   document.querySelector('#kulinerStatus').value = item?.status || 'Aktif';
+
+  // Field-field detail halaman
+  const setVal = (sel, val) => { const el = document.querySelector(sel); if (el) el.value = val || ''; };
+  setVal('#kulinerBadge', item?.badge || '');
+  setVal('#kulinerSummary', item?.summary || '');
+  setVal('#kulinerHistory', item?.history || '');
+  setVal('#kulinerHighlights', Array.isArray(item?.highlights) ? item.highlights.join(', ') : '');
+  setVal('#kulinerIngredients', Array.isArray(item?.ingredients) ? item.ingredients.join(', ') : '');
+  setVal('#kulinerServing', item?.serving || '');
+  setVal('#kulinerUniques', Array.isArray(item?.uniques) ? item.uniques.join(', ') : '');
+  setVal('#kulinerCultureNotes', item?.cultureNotes || '');
+
+  const imageVal = item?.image || '';
+  document.querySelector('#kulinerImage').value = imageVal;
+  updateImagePreview(imageVal);
+
+  renderLocationRows(item?.locations || []);
+
+  // wire live preview on image input
+  const imgInput = document.querySelector('#kulinerImage');
+  imgInput.oninput = () => updateImagePreview(imgInput.value.trim());
+
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
 }
@@ -449,32 +606,95 @@ function wireDataMaster(session) {
     if (action === 'create') openModal();
     if (action === 'close-modal') closeModal();
     if (action === 'edit') openModal(items[Number(target.dataset.index)], target.dataset.index);
+    if (action === 'add-location') {
+      const container = document.querySelector('#locationRows');
+      if (container) container.insertAdjacentHTML('beforeend', buildLocationRowHtml(null));
+      return;
+    }
+    if (action === 'remove-location') {
+      const row = target.closest('.loc-row');
+      const container = document.querySelector('#locationRows');
+      if (row && container && container.querySelectorAll('.loc-row').length > 1) {
+        row.remove();
+      } else if (row) {
+        // jangan hapus row terakhir, cukup kosongkan isinya
+        row.querySelectorAll('input').forEach((inp) => { inp.value = ''; });
+      }
+      return;
+    }
     if (action === 'delete') {
       const index = Number(target.dataset.index);
-      const removed = items.splice(index, 1)[0];
-      saveKulinerData(items);
-      await renderDataMaster(session);
-      showToast(`${removed.name} berhasil dihapus.`, 'danger');
+      const itemToDelete = items[index];
+      showNotifModal({
+        type: 'confirm',
+        title: 'Hapus Kuliner?',
+        message: `"${itemToDelete.name}" akan dihapus permanen dari katalog.`,
+        onConfirm: async () => {
+          items.splice(index, 1);
+          saveKulinerData(items);
+          await renderDataMaster(session);
+          await renderDashboardCatalog();
+          showNotifModal({
+            type: 'danger',
+            title: 'Berhasil Dihapus',
+            message: `"${itemToDelete.name}" telah dihapus dari katalog.`,
+          });
+        },
+      });
     }
   });
 
+  // Auto-format harga saat mengetik
+  const priceInput = document.querySelector('#kulinerPrice');
+  if (priceInput) {
+    priceInput.addEventListener('input', () => {
+      const formatted = formatHarga(priceInput.value);
+      priceInput.value = formatted;
+      priceInput.classList.toggle('input-error', !formatted);
+    });
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const errors = validateKulinerForm();
+    if (errors.length > 0) {
+      showNotifModal({
+        type: 'warning',
+        title: 'Form Belum Lengkap',
+        message: errors.join('<br>'),
+      });
+      return;
+    }
+
     const items = await loadCulinaryData();
     const index = document.querySelector('#kulinerIndex').value;
     const item = itemFromForm();
+    const isEdit = index !== '';
 
-    if (index === '') {
-      items.unshift(item);
-      showToast(`${item.name} berhasil ditambahkan.`);
-    } else {
-      items[Number(index)] = { ...items[Number(index)], ...item };
-      showToast(`${item.name} berhasil diperbarui.`);
+    try {
+      if (!isEdit) {
+        items.unshift(item);
+      } else {
+        items[Number(index)] = { ...items[Number(index)], ...item };
+      }
+      saveKulinerData(items);
+      closeModal();
+      await renderDataMaster(session);
+      await renderDashboardCatalog();
+      showNotifModal({
+        type: 'success',
+        title: isEdit ? 'Berhasil Diperbarui' : 'Berhasil Ditambahkan',
+        message: isEdit
+          ? `"${item.name}" telah diperbarui di katalog.`
+          : `"${item.name}" berhasil ditambahkan ke katalog.`,
+      });
+    } catch (err) {
+      showNotifModal({
+        type: 'danger',
+        title: 'Gagal Menyimpan',
+        message: 'Terjadi kesalahan saat menyimpan data. Coba lagi.',
+      });
     }
-
-    saveKulinerData(items);
-    closeModal();
-    await renderDataMaster(session);
   });
 }
 
