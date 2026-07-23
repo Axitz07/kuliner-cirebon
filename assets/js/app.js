@@ -280,6 +280,19 @@ function handleLogin() {
   const form = document.querySelector('#loginForm');
   if (!form) return;
 
+  // Toggle show/hide password
+  const toggleBtn = document.querySelector('#togglePassword');
+  const passwordInput = document.querySelector('#password');
+  if (toggleBtn && passwordInput) {
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      toggleBtn.querySelector('.eye-off').style.display = isHidden ? 'none' : '';
+      toggleBtn.querySelector('.eye-on').style.display = isHidden ? '' : 'none';
+      toggleBtn.setAttribute('aria-label', isHidden ? 'Sembunyikan password' : 'Tampilkan password');
+    });
+  }
+
   const username = document.querySelector('#username');
   const password = document.querySelector('#password');
 
