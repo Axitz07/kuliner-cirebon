@@ -321,6 +321,18 @@ button { cursor: pointer; font-family: inherit; }
 .btn-login:hover  { opacity: 0.9; transform: translateY(-1px); }
 .btn-login:active { transform: translateY(0); }
 
+.login-error {
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #f0b7b2;
+    border-left: 4px solid #b83b3b;
+    border-radius: var(--radius-sm);
+    background: #fff4f2;
+    color: #8f2e28;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
 /* Footer info */
 .login-footer {
     margin-top: 1.8rem;
@@ -356,14 +368,14 @@ button { cursor: pointer; font-family: inherit; }
     }
 
     .login-left {
-        padding: 3rem 2rem;
-        min-height: 340px;
+        padding: 2.5rem 2rem;
+        min-height: 285px;
         border-right: none;
         border-bottom: 2px solid var(--accent);
     }
 
     .login-heading {
-        font-size: 2.55rem;
+        font-size: clamp(2.05rem, 6vw, 2.55rem);
     }
 
     .login-right {
@@ -373,12 +385,12 @@ button { cursor: pointer; font-family: inherit; }
 
 @media (max-width: 480px) {
     .login-left {
-        padding: 2.5rem 1.2rem;
-        min-height: 280px;
+        padding: 1.8rem 1.2rem;
+        min-height: 230px;
     }
 
     .login-heading {
-        font-size: 2.15rem;
+        font-size: 1.9rem;
     }
 
     .login-right {
@@ -388,4 +400,32 @@ button { cursor: pointer; font-family: inherit; }
     .logo-section h2 {
         font-size: 1.6rem;
     }
+
+    .login-logo-wrap {
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .login-logo-img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .login-brand-main { font-size: 1.15rem; }
+    .login-brand-sub { font-size: 0.82rem; }
+}
+
+/* Final polish: a calm, accessible form surface and tactile controls. */
+@media (min-width: 861px) {
+    .login-right { background: linear-gradient(135deg, #fff 0%, #fdf9f2 100%); }
+    .login-box { padding: 2.25rem; border-radius: var(--radius-lg); background: rgba(255,255,255,.84); box-shadow: var(--shadow-md); border: 1px solid rgba(232,221,208,.78); }
+}
+
+.input-wrapper input::placeholder { color: #a8927d; }
+.input-wrapper input:hover { border-color: #cdb99f; }
+.btn-login { box-shadow: 0 8px 18px rgba(92, 61, 30, 0.2); }
+.btn-login:focus-visible, .input-wrapper input:focus-visible { outline: 3px solid rgba(212,175,55,.38); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

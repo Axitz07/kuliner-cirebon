@@ -3,7 +3,7 @@ const RASA_USERS = {
   user: { username: 'user', password: 'user123', name: 'User', role: 'user', label: 'Penjelajah Kuliner' },
 };
 
-const CULINARY_DATA_URL = 'data/culinary.json';
+const CULINARY_DATA_URL = window.RASA_PHP_MODE ? 'api/culinary.php' : 'data/culinary.json';
 const STORAGE_KEYS = {
   session: 'rasa_nusantara_session',
   data: 'rasa_nusantara_kuliner',
@@ -30,10 +30,11 @@ function assetPath(path) {
 }
 
 function detailUrl(slug) {
-  return rootPath(`detail.html?id=${encodeURIComponent(slug)}`);
+  return rootPath(`${window.RASA_PHP_MODE ? 'detail.php' : 'detail.html'}?id=${encodeURIComponent(slug)}`);
 }
 
 function getSession() {
+  if (window.RASA_PHP_MODE && window.RASA_SESSION) return window.RASA_SESSION;
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEYS.session));
   } catch {
@@ -315,12 +316,12 @@ function guardAppPage() {
   const session = getSession();
 
   if (!session) {
-    window.location.href = rootPath('index.html');
+    window.location.href = rootPath(window.RASA_PHP_MODE ? 'index.php' : 'index.html');
     return null;
   }
 
-  if (session.role !== 'admin' && window.location.pathname.endsWith('/data-master.html')) {
-    window.location.href = rootPath('dashboard.html');
+  if (session.role !== 'admin' && (window.location.pathname.endsWith('/data-master.html') || window.location.pathname.endsWith('/data-master.php'))) {
+    window.location.href = rootPath(window.RASA_PHP_MODE ? 'dashboard.php' : 'dashboard.html');
     return null;
   }
 
@@ -335,18 +336,19 @@ function wireLogout() {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       localStorage.removeItem(STORAGE_KEYS.session);
-      window.location.href = rootPath('index.html');
+      window.location.href = rootPath(window.RASA_PHP_MODE ? 'auth/logout.php' : 'index.html');
     });
   });
 }
 
 function wireNavigation() {
+  const extension = window.RASA_PHP_MODE ? 'php' : 'html';
   const navTargets = {
-    Beranda: rootPath('dashboard.html'),
-    'Data Master Kuliner': rootPath('data-master.html'),
-    'Rekomendasi Kuliner': rootPath('dashboard.html#recommendations'),
-    'Peta Lokasi Wisata': rootPath('dashboard.html#culinary-map'),
-    'Tentang Kami': rootPath('dashboard.html#about'),
+    Beranda: rootPath(`dashboard.${extension}`),
+    'Data Master Kuliner': rootPath(`data-master.${extension}`),
+    'Rekomendasi Kuliner': rootPath(`dashboard.${extension}#recommendations`),
+    'Peta Lokasi Wisata': rootPath(`dashboard.${extension}#culinary-map`),
+    'Tentang Kami': rootPath(`dashboard.${extension}#about`),
   };
 
   document.querySelectorAll('.sidebar-nav .nav-item').forEach((link) => {
@@ -357,7 +359,7 @@ function wireNavigation() {
 
 function restrictUserNavigation(session) {
   if (session.role === 'admin') return;
-  document.querySelectorAll('a[href$="data-master.html"], a[href*="data-master.html#"], [data-admin-only]').forEach((link) => {
+  document.querySelectorAll('a[href$="data-master.html"], a[href*="data-master.html#"], a[href$="data-master.php"], a[href*="data-master.php#"], [data-admin-only]').forEach((link) => {
     link.remove();
   });
 }

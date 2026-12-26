@@ -73,6 +73,14 @@ rasa-nusantara-demo/
 
 ## Menjalankan Lokal
 
+### Versi PHP + MySQL
+
+Versi yang dipakai untuk tugas database dimulai dari [`index.php`](../index.php),
+bukan `index.html`. Panduan import database, konfigurasi `.env`, dan deployment
+ada di [`PANDUAN-PHP-MYSQL.md`](PANDUAN-PHP-MYSQL.md).
+
+### Demo HTML statis
+
 Karena ada `fetch()` ke `data/culinary.json`, butuh local server — tidak bisa dibuka langsung via `file://`.
 
 ```bash
